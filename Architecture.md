@@ -1,5 +1,5 @@
 # Architecture
-The architecture is as shown below. The parser is the core of the entire translation process. Since the `parser` implemented as [recursive descent parser][1], the `parser` calling `scanner` to get the next token to decide calling which `parse*()` method. We use the syntax directed translation(SDT) for the compiler frontend, that's means we will do the semantic analysis on-the-fly. After the parsing and semantice analysis, we will get a complete AST. And we will visit the AST to generate the IR. 
+The architecture is as shown below. The parser is the core of the entire translation process. Since the `parser` implemented as [recursive descent parser][1], the `parser` calling `scanner` to get the next token to decide calling which `parse*()` method. We use the syntax directed translation(SDT) for the compiler frontend, that's means we will do the semantic analysis on-the-fly. After the parsing and semantic analysis, we will get a complete AST. And we will visit the AST to generate the IR. 
 ![parser](image/moses-Architecture.png)
 
 *Note: The whole infrasture of moses is borrowed from llvm2.6.*
@@ -7,7 +7,7 @@ The architecture is as shown below. The parser is the core of the entire transla
 ## Parser
 I first define the moses grammar, yup, the grammar is borrowed from swift. After that, I translate the grammar to the LL(1) form through [hackingoff][2], a cool tool about compiler frontend. You can read the `doc/Front-end/moses0.1-grammar.md` and `doc/Front-end/Generate First Set, Follow Set, and Predict Set from Grammar.pdf` for the details.
 
-After I got the first set, follow set and predict set, I write the code to parse the sources according the predict set. My parser frame is borrowed from from clang2.6, a typical recursive decsent parser.
+After I got the first set, follow set and predict set, I write the code to parse the sources according to the predict set. My parser frame is borrowed from from clang2.6, a typical recursive decsent parser.
 
 Temporarily I didn't implement ast-dump method. If the moses get more and more complicated, ast-dump is the most important approach to debug and figure out what happend when we compile the sources.
 
